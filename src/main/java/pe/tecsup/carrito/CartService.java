@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CartService {
+    private static final double DISCOUNT_RATE = 0.10;
+    private static final double DISCOUNT_THRESHOLD = 100.0;
+
     private List<Product> products = new ArrayList<>();
 
     public double getTotal() {
@@ -25,8 +28,8 @@ public class CartService {
 
     public double getTotalWithDiscount() {
         double total = getTotal();
-        if (total > 100.0) {
-            return total * 0.90;
+        if (total > DISCOUNT_THRESHOLD) {
+            return total * (1 - DISCOUNT_RATE);
         }
         return total;
     }
